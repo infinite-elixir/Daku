@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 
+import { DakuLogo } from "./DakuLogo";
+
 type NavItem = {
   to: string;
   label: string;
@@ -83,10 +85,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between px-gutter">
           <Link
             to="/library"
-            className="text-h2 font-bold tracking-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex items-center gap-1.5 text-h2 font-bold tracking-tight text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="mr-1 text-accent" aria-hidden>
-              ▸
+            <span className="text-accent">
+              <DakuLogo size={20} />
             </span>
             Daku
           </Link>

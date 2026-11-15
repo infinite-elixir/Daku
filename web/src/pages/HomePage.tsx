@@ -1,12 +1,18 @@
 import { Link } from "react-router-dom";
 
+import { DakuLogo } from "../components/DakuLogo";
 import { HealthCard } from "../components/HealthCard";
 
 export function HomePage() {
   return (
     <section className="flex flex-col gap-section">
       <header className="flex flex-col gap-1">
-        <h1 className="text-h1 font-bold text-fg">Daku</h1>
+        <h1 className="flex items-center gap-2 text-h1 font-bold text-fg">
+          <span className="text-accent">
+            <DakuLogo size={32} />
+          </span>
+          Daku
+        </h1>
         <p className="text-small text-fg-muted">
           Your LAN-only media librarian. Jellyfin plays; Daku acquires.
         </p>
