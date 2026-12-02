@@ -74,6 +74,13 @@ streaming while downloading.
 - Secrets live in a `0600` `secrets.json`; magnets, tokens and passwords are never logged.
 - Responsive React UI suitable for phone, tablet and desktop.
 
+## Hosted library
+
+The optional hosted library runs on Cloudflare's free plan and imports your existing titles
+and watch progress. The hosted site supports library edits while your machine is off.
+The local Daku app still manages downloads and playback. See the
+[hosted library setup](docs/hosted-library.md).
+
 ## Not implemented yet (roadmap)
 
 This is an alpha; some planned pieces are still missing:

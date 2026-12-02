@@ -1,0 +1,20 @@
+{
+  "name": "daku-library",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "LIBRARY",
+      "database_name": "daku-library",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "secrets": { "required": ["LIBRARY_PASSWORD"] }
+}

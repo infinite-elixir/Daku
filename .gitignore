@@ -29,3 +29,10 @@ htmlcov/
 .vscode/
 *.swp
 .DS_Store
+
+# Hosted library local state and secrets
+hosted-library/.wrangler/
+hosted-library/.dev.vars*
+hosted-library/.env*
+hosted-library/library-import.sql
+hosted-library/wrangler.local.jsonc

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daku Library</title>
+    <link rel="stylesheet" href="/library.css">
+    <script src="/library.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <h1>Daku Library</h1>
+        <button type="button" class="primary" id="new-title">Add title</button>
+      </header>
+      <p id="message" role="status" aria-live="polite"></p>
+      <div class="workspace">
+        <section aria-label="Library" id="catalogue">
+          <div class="filters">
+            <label>Search library <input id="search" type="search" maxlength="200"></label>
+            <label>Watch status
+              <select id="filter">
+                <option value="">All titles</option>
+                <option value="planning">Planning</option>
+                <option value="watching">Watching</option>
+                <option value="completed">Completed</option>
+                <option value="on_hold">On hold</option>
+                <option value="dropped">Dropped</option>
+                <option value="untracked">Untracked</option>
+              </select>
+            </label>
+          </div>
+          <ul id="titles" aria-label="Library titles"></ul>
+          <p id="empty" hidden>No titles match your filters.</p>
+          <button type="button" id="more-titles" hidden>More titles</button>
+        </section>
+
+        <section aria-labelledby="editor-heading" id="editor" hidden>
+          <div class="editor-header">
+            <button type="button" id="close-editor">Back to library</button>
+            <h2 id="editor-heading" tabindex="-1"></h2>
+          </div>
+          <form id="title-form">
+            <fieldset>
+              <label>Title <input name="title" required maxlength="500"></label>
+              <div class="form-row">
+                <label>Year <input name="year" type="number" min="1800" max="2200"></label>
+                <label id="kind-field">Type
+                  <select name="kind">
+                    <option value="movie">Movie</option>
+                    <option value="series">Series</option>
+                    <option value="anime">Anime</option>
+                  </select>
+                </label>
+                <label id="status-field">Watch status
+                  <select name="watch_status">
+                    <option value="">Untracked</option>
+                    <option value="planning">Planning</option>
+                    <option value="watching">Watching</option>
+                    <option value="completed">Completed</option>
+                    <option value="on_hold">On hold</option>
+                    <option value="dropped">Dropped</option>
+                  </select>
+                </label>
+              </div>
+              <label class="check" id="wanted-field">
+                <input name="wanted" type="checkbox"> Wanted
+              </label>
+              <div class="actions">
+                <button class="primary" id="save-title" type="submit">Save changes</button>
+                <button id="delete-title" class="danger" type="button">Remove title</button>
+              </div>
+            </fieldset>
+          </form>
+          <section aria-labelledby="episodes-heading" id="episode-panel" hidden>
+            <div class="episodes-header">
+              <h3 id="episodes-heading">Episodes</h3>
+              <p id="episode-progress"></p>
+            </div>
+            <ul id="episodes"></ul>
+            <button type="button" id="more-episodes" hidden>More episodes</button>
+            <details id="episode-details">
+              <summary>Add episode</summary>
+              <form id="episode-form">
+                <fieldset>
+                  <div class="form-row">
+                    <label>Season <input name="season" type="number" min="0" max="999" value="1" required></label>
+                    <label>Episode <input name="episode" type="number" min="1" max="99999" required></label>
+                  </div>
+                  <label>Name <input name="name" maxlength="500"></label>
+                  <button type="submit">Add episode</button>
+                </fieldset>
+              </form>
+            </details>
+          </section>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
