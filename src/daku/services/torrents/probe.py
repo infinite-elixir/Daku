@@ -389,10 +389,7 @@ class ProbeService:
         await self._enter_queue()
         try:
             save_dir = self.settings.data_dir / "probes" / key
-            probe_magnet = parsed.magnet
-            if not parsed.trackers:
-                additions = "".join(f"&tr={quote(tracker, safe='')}" for tracker in PUBLIC_TRACKERS)
-                probe_magnet = f"{parsed.magnet}{additions}"
+            probe_magnet = _probe_magnet(parsed)
 
             logger.info(
                 "magnet probe started",
@@ -511,6 +508,24 @@ class ProbeService:
             expires_at=self.clock() + self.failure_ttl,
             error=error,
         )
+
+
+def _probe_magnet(parsed: ParsedMagnet) -> str:
+    """The stored magnet plus every shared public tracker it does not already carry.
+
+    DHT is the only peer source for a tracker-less magnet and it is not always healthy,
+    so the probe never relies on it alone. Trackers already in the magnet keep their
+    order; duplicates are skipped.
+    """
+
+    magnet = parsed.magnet
+    present = {tracker.lower() for tracker in parsed.trackers}
+    additions = "".join(
+        f"&tr={quote(tracker, safe='')}"
+        for tracker in PUBLIC_TRACKERS
+        if tracker.lower() not in present
+    )
+    return f"{magnet}{additions}"
 
 
 def _with_magnet(parsed: ParsedMagnet, magnet: str) -> ParsedMagnet:

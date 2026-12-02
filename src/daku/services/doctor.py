@@ -22,6 +22,7 @@ from daku.services.metadata.ratings import (
     STATUS_UNCONFIGURED,
     OmdbEnricher,
 )
+from daku.services.torrents.probe import libtorrent_available
 
 STATUS_OK = "ok"
 STATUS_DEGRADED = "degraded"
@@ -303,7 +304,7 @@ def _magnet_probe_check(settings: Settings, probe_status: Mapping[str, object] |
             detail="disabled in settings; release lists and downloads are unaffected",
         )
     data = probe_status or {}
-    status = str(data.get("status") or "unavailable")
+    status = str(data.get("status") or ("ok" if libtorrent_available() else "unavailable"))
     queue_depth = data.get("queue_depth")
     last_failure = data.get("last_failure_age_seconds")
     parts = [f"queue depth {queue_depth if queue_depth is not None else 0}"]

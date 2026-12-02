@@ -8,6 +8,10 @@ from __future__ import annotations
 
 from urllib.parse import quote
 
+# A tracker announce is not required for a magnet (DHT covers that), but DHT alone is
+# unreliable: old Torrentio releases can be stored with *no* trackers at all, and then a
+# metadata probe has no fallback when the DHT routing table is unhealthy. Build every
+# magnet with this shared list so both qBittorrent and the probe have extra ways in.
 PUBLIC_TRACKERS = (
     "http://nyaa.tracker.wf:7777/announce",
     "http://anidex.moe:6969/announce",
@@ -16,6 +20,14 @@ PUBLIC_TRACKERS = (
     "udp://exodus.desync.com:6969/announce",
     "udp://tracker.torrent.eu.org:451/announce",
     "https://tracker.tamersunion.org:443/announce",
+    "udp://tracker.openbittorrent.com:6969/announce",
+    "udp://tracker.internetwarriors.net:1337/announce",
+    "udp://open.demonii.com:1337/announce",
+    "udp://tracker.dler.org:6969/announce",
+    "udp://tracker.qu.ax:6969/announce",
+    "udp://tracker.opentorrent.top:6969/announce",
+    "udp://explodie.org:6969/announce",
+    "udp://tracker.tiny-vps.com:6969/announce",
 )
 
 

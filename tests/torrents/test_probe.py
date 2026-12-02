@@ -15,6 +15,7 @@ from daku.services.torrents.probe import (
     ProbeFailed,
     ProbeService,
     ProbeTimeout,
+    validate_magnet,
 )
 
 
@@ -219,6 +220,32 @@ async def test_missing_trackers_get_the_public_default(settings: Settings) -> No
 
     assert "&tr=" in lt.parsed[0]
     assert "udp%3A%2F%2Ftracker.opentrackr.org" in lt.parsed[0]
+
+
+async def test_existing_trackers_are_augmented_not_replaced(settings: Settings) -> None:
+    lt = FakeLibtorrent(FakeHandle(FakeInfo()))
+    service = make_service(settings, lt)
+
+    await service.probe(
+        f"magnet:?xt=urn:btih:{'c' * 40}&tr=udp%3A%2F%2Ftracker.example.test%3A1337%2Fannounce"
+    )
+
+    probed = lt.parsed[0]
+    assert probed.startswith("magnet:?xt=urn:btih:" + "c" * 40)
+    assert "tracker.example.test" in probed
+    assert "udp%3A%2F%2Ftracker.opentrackr.org" in probed
+
+
+async def test_augmentation_does_not_duplicate_a_public_tracker(settings: Settings) -> None:
+    from daku.services.torrents.probe import _probe_magnet
+
+    parsed = validate_magnet(
+        f"magnet:?xt=urn:btih:{'c' * 40}&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce"
+    )
+
+    probed = _probe_magnet(parsed)
+
+    assert probed.lower().count("tracker.opentrackr.org") == 1
 
 
 async def test_payload_bytes_abort_the_probe(settings: Settings) -> None:

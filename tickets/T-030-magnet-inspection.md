@@ -70,8 +70,9 @@ class TorrentMetadata:
   result is returned without a network round trip and marked `cached: true`.
 - Validate the magnet with the existing magnet parser: exactly one `xt=urn:btih:` (40 hex or
   32 base32) is required; `dn` is optional; unknown parameters are ignored.
-- Trackers come from the magnet. If the magnet has none, add the same public tracker list used
-  when building Torrentio magnets. DHT handles the rest.
+- Trackers come from the magnet. The probe also merges in the same public tracker list used
+  when building Torrentio magnets, so a tracker-less (or single dead tracker) release still has
+  a fallback when DHT is unhealthy. DHT handles the rest.
 - File paths are sanitised for **display only** (strip control characters, NUL, `/` is allowed
   because these are torrent paths). Never use a probed path as a filesystem path.
 
@@ -186,3 +187,9 @@ replacing qBittorrent as the torrent engine. Private-tracker credentials.
   `SESSION_RESUME_THRESHOLD_SECONDS` (60 s) means the host slept and the session is rebuilt
   before the next probe. Any `ProbeTimeout`/`ProbeFailed` also drops the session so the next
   attempt starts clean (the 5 min failure cache is unchanged).
+- 2026-11-23 fix: 38 of 43 stored releases had magnets with **no** trackers (Torrentio streams
+  without `sources`), so the probe depended on DHT alone and timed out. The probe now merges the
+  shared `PUBLIC_TRACKERS` list into every probe magnet (deduplicated, magnet trackers first,
+  only when `tr` is absent) and that list is larger. `run_doctor` also detects libtorrent via
+  `libtorrent_available()` when no `ProbeService` exists, so `daku doctor` no longer reports
+  `unavailable` on a host where libtorrent is installed.

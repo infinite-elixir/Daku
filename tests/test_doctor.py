@@ -112,6 +112,32 @@ def test_doctor_reports_a_disabled_probe(settings: Settings) -> None:
     assert probe.status == "disabled"
 
 
+def test_doctor_detects_libtorrent_when_no_probe_service_is_running(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The CLI doctor has no ProbeService instance but still knows the extra is installed."""
+
+    monkeypatch.setattr("daku.services.doctor.libtorrent_available", lambda: True)
+
+    checks = run_doctor(settings)
+
+    probe = next(check for check in checks if check.name == "magnet_probe")
+    assert probe.status == "ok"
+    assert "libtorrent available" in probe.detail
+
+
+def test_doctor_reports_a_missing_libtorrent_without_a_probe_service(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("daku.services.doctor.libtorrent_available", lambda: False)
+
+    checks = run_doctor(settings)
+
+    probe = next(check for check in checks if check.name == "magnet_probe")
+    assert probe.status == "unavailable"
+    assert "daku[probe]" in probe.detail
+
+
 def test_doctor_cli_prints_checks_without_serving(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
